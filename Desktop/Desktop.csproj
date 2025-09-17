@@ -10,10 +10,12 @@
 
   <ItemGroup>
     <None Remove="Page 1.png" />
+    <None Remove="Фото профиля.png" />
   </ItemGroup>
 
   <ItemGroup>
     <Resource Include="Page 1.png" />
+    <Resource Include="Фото профиля.png" />
   </ItemGroup>
 
 </Project>
