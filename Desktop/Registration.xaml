@@ -13,15 +13,15 @@
         </Grid.ColumnDefinitions>
         <Label Content="Добро пожаловать!" Grid.ColumnSpan="2" HorizontalAlignment="Left" Margin="400,49,0,0" VerticalAlignment="Top" Width="305" Height="43" FontSize="32" FontFamily="Arial"/>
         <Label Content="Имя пользователя" Grid.ColumnSpan="2" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="400,107,0,0" FontFamily="Arial" FontSize="20"/>
-        <TextBox Grid.ColumnSpan="2" HorizontalAlignment="Left" Margin="400,147,0,0" TextWrapping="Wrap" Text="Введите имя пользователя" VerticalAlignment="Top" Width="327" Height="34" FontFamily="Arial" FontSize="16" BorderBrush="#FFEDEDED" Foreground="#FFC6C6C6"/>
+        <TextBox x:Name="name" LostFocus="NameValidation" Grid.ColumnSpan="2" HorizontalAlignment="Left" Margin="400,147,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="327" Height="34" FontFamily="Arial" FontSize="16" BorderBrush="#FFEDEDED" Foreground="Black"/>
         <Label Content="Почта" Grid.ColumnSpan="2" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="400,190,0,0" FontFamily="Arial" FontSize="20"/>
-        <TextBox Grid.ColumnSpan="2" HorizontalAlignment="Left" Margin="400,227,0,0" TextWrapping="Wrap" Text="exam@yandex.ru" VerticalAlignment="Top" Width="327" Height="34" FontFamily="Arial" FontSize="16" BorderBrush="#FFEDEDED" Foreground="#FFC6C6C6"/>
+        <TextBox x:Name="email" LostFocus="EmailValidation" Grid.ColumnSpan="2" HorizontalAlignment="Left" Margin="400,227,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="327" Height="34" FontFamily="Arial" FontSize="16" BorderBrush="#FFEDEDED" Foreground="Black"/>
         <Label Content="Пароль" Grid.ColumnSpan="2" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="400,272,0,0" FontFamily="Arial" FontSize="20"/>
-        <TextBox Grid.ColumnSpan="2" HorizontalAlignment="Left" Margin="400,312,0,0" TextWrapping="Wrap" Text="Введите пароль" VerticalAlignment="Top" Width="327" Height="34" FontFamily="Arial" FontSize="16" BorderBrush="#FFEDEDED" Foreground="#FFC6C6C6"/>
+        <TextBox x:Name="password" LostFocus="PasswordValidation" Grid.ColumnSpan="2" HorizontalAlignment="Left" Margin="400,312,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="327" Height="34" FontFamily="Arial" FontSize="16" BorderBrush="#FFEDEDED" Foreground="Black"/>
         <Label Content="Повторите пароль" Grid.ColumnSpan="2" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="400,355,0,0" FontFamily="Arial" FontSize="20"/>
-        <TextBox Grid.ColumnSpan="2" HorizontalAlignment="Left" Margin="400,395,0,0" TextWrapping="Wrap" Text="Повторите пароль" VerticalAlignment="Top" Width="327" Height="34" FontFamily="Arial" FontSize="16" BorderBrush="#FFEDEDED" Foreground="#FFC6C6C6"/>
-        <Button Content="Зарегестрироваться" Grid.ColumnSpan="2" HorizontalAlignment="Left" Margin="400,449,0,0" VerticalAlignment="Top" Width="327" Height="48" Background="#FFF96060" Foreground="White" FontFamily="Arial" FontSize="18"/>
-        <Button Content="Назад" Grid.ColumnSpan="2" HorizontalAlignment="Left" Margin="400,507,0,0" VerticalAlignment="Top" Width="327" Height="48" Background="#FFF96060" Foreground="White" FontFamily="Arial" FontSize="18"/>
+        <TextBox x:Name="povpassword" Grid.ColumnSpan="2" HorizontalAlignment="Left" Margin="400,395,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="327" Height="34" FontFamily="Arial" FontSize="16" BorderBrush="#FFEDEDED" Foreground="Black" TextChanged="povpassword_TextChanged"/>
+        <Button x:Name="registration" Content="Зарегестрироваться" Grid.ColumnSpan="2" HorizontalAlignment="Left" Margin="400,449,0,0" VerticalAlignment="Top" Width="327" Height="48" Background="#FFF96060" Foreground="White" FontFamily="Arial" FontSize="18" Click="registration_Click"/>
+        <Button x:Name="back" Content="Назад" Grid.ColumnSpan="2" HorizontalAlignment="Left" Margin="400,507,0,0" VerticalAlignment="Top" Width="327" Height="48" Background="#FFF96060" Foreground="White" FontFamily="Arial" FontSize="18" Click="back_Click"/>
         <Image Grid.ColumnSpan="2" HorizontalAlignment="Left" Height="149" Margin="70,70,0,0" VerticalAlignment="Top" Width="149" Source="/Page 1.png"/>
     </Grid>
 </Window>

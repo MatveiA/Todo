@@ -16,9 +16,40 @@ namespace Desktop
     /// </summary>
     public partial class MainWindow : Window
     {
+        
         public MainWindow()
         {
             InitializeComponent();
+        }
+        private void EmailValidation(object sender, RoutedEventArgs e)
+        {
+            TextBox txt = (TextBox)sender;
+            if (!Validation.ValidateEmail(txt.Text))
+            {
+                Validation.ShowError(txt, "Неверный формат email");
+            }
+        }
+
+        private void PasswordValidation(object sender, RoutedEventArgs e)
+        {
+            TextBox txt = (TextBox)sender;
+            if (!Validation.ValidatePassword(txt.Text))
+            {
+                Validation.ShowError(txt, "Пароль должен быть не менее 6 символов");
+            }
+        }
+
+        private void entrance_Click(object sender, RoutedEventArgs e)
+        {
+            Main_empty main = new Main_empty();
+            main.Show();
+            this.Hide();
+        }
+        private void registration_Click(object sender, RoutedEventArgs e)
+        {
+            Registration reg = new Registration();
+            reg.Show();
+            this.Hide();
         }
     }
 }

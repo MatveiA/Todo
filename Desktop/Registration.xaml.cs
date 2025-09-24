@@ -23,5 +23,56 @@ namespace Desktop
         {
             InitializeComponent();
         }
+        private void EmailValidation(object sender, RoutedEventArgs e)
+        {
+            TextBox txt = (TextBox)sender;
+            if (!Validation.ValidateEmail(txt.Text))
+            {
+                Validation.ShowError(txt, "Неверный формат email");
+            }
+        }
+
+        private void PasswordValidation(object sender, RoutedEventArgs e)
+        {
+            TextBox txt = (TextBox)sender;
+            if (!Validation.ValidatePassword(txt.Text))
+            {
+                Validation.ShowError(txt, "Пароль должен быть не менее 6 символов");
+            }
+        }
+
+        private void NameValidation(object sender, RoutedEventArgs e)
+        {
+            TextBox txt = (TextBox)sender;
+            if (!Validation.ValidateName(txt.Text))
+            {
+                Validation.ShowError(txt, "Имя должно быть не менее 3 символов");
+            }
+        }
+
+        private void povpassword_TextChanged(object sender, TextChangedEventArgs e)
+        {
+            string newPassword1 = password.Text;
+            string newPassword2 = povpassword.Text;
+            string errormaes = "Пароли не совпадают";
+            if (!newPassword2.Equals(newPassword1))
+            {
+            povpassword.Text = errormaes;
+            }
+        }
+
+        private void registration_Click(object sender, RoutedEventArgs e)
+        {
+            Main_empty main = new Main_empty();
+            main.Show();
+            this.Hide();
+        }
+
+        private void back_Click(object sender, RoutedEventArgs e)
+        {
+            MainWindow main = new MainWindow();
+            main.Show();
+            this.Hide();
+        }
     }
 }
