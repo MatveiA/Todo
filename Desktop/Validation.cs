@@ -32,7 +32,6 @@ namespace Desktop
         {
             return !string.IsNullOrEmpty(name) && name.Length >= 3;
         }
-
         // Метод для отображения сообщения об ошибке  
         public static void ShowError(TextBox textBox, string errorMessage)
         {

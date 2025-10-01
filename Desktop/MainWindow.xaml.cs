@@ -42,8 +42,15 @@ namespace Desktop
         private void entrance_Click(object sender, RoutedEventArgs e)
         {
             Main_empty main = new Main_empty();
-            main.Show();
-            this.Hide();
+            if (email.Text == "Неверный формат email" || password.Text == "Пароль должен быть не менее 6 символов")
+            {
+                MessageBox.Show("Неверный формат пароля или email");
+            }
+            else
+            {
+                main.Show();
+                this.Hide();
+            }
         }
         private void registration_Click(object sender, RoutedEventArgs e)
         {

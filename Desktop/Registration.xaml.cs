@@ -49,23 +49,28 @@ namespace Desktop
                 Validation.ShowError(txt, "Имя должно быть не менее 3 символов");
             }
         }
-
-        private void povpassword_TextChanged(object sender, TextChangedEventArgs e)
+        private void povpassword_LostFocus_1(object sender, RoutedEventArgs e)
         {
             string newPassword1 = password.Text;
             string newPassword2 = povpassword.Text;
             string errormaes = "Пароли не совпадают";
             if (!newPassword2.Equals(newPassword1))
             {
-            povpassword.Text = errormaes;
+                povpassword.Text = errormaes;
             }
         }
-
         private void registration_Click(object sender, RoutedEventArgs e)
         {
             Main_empty main = new Main_empty();
-            main.Show();
-            this.Hide();
+            if (name.Text == "Имя должно быть не менее 3 символов" || email.Text == "Неверный формат email" || povpassword.Text == "Пароли не совпадают" || password.Text == "Пароль должен быть не менее 6 символов")
+            {
+                MessageBox.Show("Неверный формат имя, пароля или email");
+            }
+            else
+            {
+                main.Show();
+                this.Hide();
+            }
         }
 
         private void back_Click(object sender, RoutedEventArgs e)
