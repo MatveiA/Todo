@@ -9,7 +9,7 @@
     <Grid>
         <Label Content="Добро пожаловать!&#xD;&#xA;&#xD;&#xA;Создайте свою первую&#xD;&#xA;задачу!&#xD;&#xA;" HorizontalAlignment="Left" Margin="150,99,0,0" VerticalAlignment="Top" FontFamily="Arial" FontSize="32" Width="428" Height="189"/>
         <Button Content="Создать первую задачу" HorizontalAlignment="Left" Margin="286,356,0,0" VerticalAlignment="Top" Background="#FFF96060" Foreground="White" FontFamily="Arial" FontSize="18" Width="227" Height="39"/>
-        <Image HorizontalAlignment="Left" Height="75" Margin="10,10,0,0" VerticalAlignment="Top" Width="75" Source="/Фото профиля.png"/>
+        <Image x:Name="Foto" HorizontalAlignment="Left" Height="75" Margin="10,10,0,0" VerticalAlignment="Top" Width="75" Source="/Фото профиля.png" MouseDown="Foto_MouseDown"/>
 
     </Grid>
 </Window>
