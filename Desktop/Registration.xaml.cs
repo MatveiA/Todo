@@ -68,6 +68,7 @@ namespace Desktop
             }
             else
             {
+                UserRepository.RegisterUser(name.Text, email.Text, password.Text);
                 main.Show();
                 this.Hide();
             }

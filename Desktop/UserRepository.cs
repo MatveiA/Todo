@@ -1,0 +1,47 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Security.Cryptography.X509Certificates;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows;
+using Entities;
+
+namespace Desktop
+{
+    public class UserRepository
+    {
+        private static List<UserModel> users = new List<UserModel>();
+        public static bool RegisterUser(string login, string email, string password)
+        {
+            if ( users.Any(u => u.Login == login))
+            {
+                MessageBox.Show($"Пользователь с именем '{login}' уже существует!");
+                return false;
+            }
+            if (users.Any(u => u.Email == email))
+            {
+                MessageBox.Show($"Пользователь с почтой '{email}' уже существует!");
+                return false;
+            }
+            var newuser = new UserModel(login, email, password);
+            users.Add(newuser);
+            MessageBox.Show("Пользователь добавлен");
+            return true;
+        }
+        public static bool AuthoruzUser(string email, string password)
+        {
+            var user = users.FirstOrDefault(u => u.Email == email && u.Password == password);
+            if (user == null)
+            {
+                MessageBox.Show("Пользователь не найден");
+                return false;
+            }
+            else
+            {
+                MessageBox.Show("Пользователь авторизован"); 
+                return false;
+            }
+        }
+    }
+}

@@ -48,6 +48,7 @@ namespace Desktop
             }
             else
             {
+                UserRepository.AuthoruzUser(email.Text, password.Text);
                 main.Show();
                 this.Hide();
             }
