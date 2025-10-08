@@ -68,9 +68,12 @@ namespace Desktop
             }
             else
             {
-                UserRepository.RegisterUser(name.Text, email.Text, password.Text);
-                main.Show();
-                this.Hide();
+                bool isregistr = UserRepository.RegisterUser(name.Text, email.Text, password.Text);
+                if (isregistr)
+                {
+                    main.Show();
+                    this.Hide();
+                }
             }
         }
 

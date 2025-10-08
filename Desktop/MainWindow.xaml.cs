@@ -48,9 +48,12 @@ namespace Desktop
             }
             else
             {
-                UserRepository.AuthoruzUser(email.Text, password.Text);
-                main.Show();
-                this.Hide();
+                bool isAuth = UserRepository.AuthoruzUser(email.Text, password.Text);
+                if (isAuth)
+                {
+                    main.Show();
+                    this.Hide();
+                }
             }
         }
         private void registration_Click(object sender, RoutedEventArgs e)
