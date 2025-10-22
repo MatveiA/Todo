@@ -6,6 +6,45 @@
         xmlns:local="clr-namespace:Desktop"
         mc:Ignorable="d"
         Title="Main" Height="600" Width="800">
+    <Window.Resources>
+        <Style x:Key="kryg" TargetType="{x:Type Button}">
+            <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisual}"/>
+            <Setter Property="Background" Value="{StaticResource Button.Static.Background}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource Button.Static.Border}"/>
+            <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Padding" Value="1"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Border x:Name="border" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="10" SnapsToDevicePixels="true">
+                            <ContentPresenter x:Name="contentPresenter" Focusable="False" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="{TemplateBinding Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsDefaulted" Value="true">
+                                <Setter Property="BorderBrush" TargetName="border" Value="{DynamicResource {x:Static SystemColors.HighlightBrushKey}}"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="true">
+                                <Setter Property="Background" TargetName="border" Value="{StaticResource Button.MouseOver.Background}"/>
+                                <Setter Property="BorderBrush" TargetName="border" Value="{StaticResource Button.MouseOver.Border}"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="true">
+                                <Setter Property="Background" TargetName="border" Value="{StaticResource Button.Pressed.Background}"/>
+                                <Setter Property="BorderBrush" TargetName="border" Value="{StaticResource Button.Pressed.Border}"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="false">
+                                <Setter Property="Background" TargetName="border" Value="{StaticResource Button.Disabled.Background}"/>
+                                <Setter Property="BorderBrush" TargetName="border" Value="{StaticResource Button.Disabled.Border}"/>
+                                <Setter Property="TextElement.Foreground" TargetName="contentPresenter" Value="{StaticResource Button.Disabled.Foreground}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
     <Grid Height="600">
         <Image HorizontalAlignment="Left" Height="75" Margin="10,10,0,0" VerticalAlignment="Top" Width="75" Source="/Фото профиля.png"/>
         <Label x:Name="name" Content="Label" HorizontalAlignment="Left" Margin="10,99,0,0" VerticalAlignment="Top" FontSize="16" Width="72" Height="30" FontFamily="Arial"/>
@@ -16,19 +55,20 @@
         <Label x:Name="study" Content="Учеба" HorizontalAlignment="Left" Margin="283,70,0,0" VerticalAlignment="Top" FontFamily="Arial" FontSize="16" Foreground="#FF125DEF"/>
         <Label x:Name="rest" Content="Отдых" HorizontalAlignment="Left" Margin="361,70,0,0" VerticalAlignment="Top" Foreground="#FFAF0AFC" FontFamily="Arial" FontSize="16"/>
         <ListBox Margin="115,111,0,0" Width="343" Height="456" VerticalAlignment="Top" HorizontalAlignment="Left">
-            <CheckBox Content="Задача 1"/>
+            <CheckBox Content="Задача 1" Height="26" Width="326"/>
         </ListBox>
         <Border x:Name="description" BorderBrush="Black" BorderThickness="1" Margin="502,111,0,0" Background="#FFEBEBEB" Width="275" Height="404" VerticalAlignment="Top" HorizontalAlignment="Left">
             <Grid>
                 <Label x:Name="heading" Content="Заголовок" HorizontalAlignment="Left" Margin="40,20,0,0" VerticalAlignment="Top" FontFamily="Arial" FontSize="24" Width="184"/>
-                <Label Content="18:00&#xD;&#xA;01 Января 2022" HorizontalAlignment="Left" Margin="11,70,0,0" VerticalAlignment="Top" FontFamily="Arial" FontSize="16" Width="252"/>
-                <Label x:Name="text" Content="текст" HorizontalAlignment="Left" Margin="11,128,0,0" VerticalAlignment="Top" FontFamily="Arial" FontSize="16" Width="252" Height="58"/>
+                <Label Content="18:00" HorizontalAlignment="Left" Margin="11,70,0,0" VerticalAlignment="Top" FontFamily="Arial" FontSize="16" Width="252"/>
+                <Label x:Name="text" Content="текст" HorizontalAlignment="Center" Margin="0,143,0,0" VerticalAlignment="Top" FontFamily="Arial" FontSize="16" Width="252" Height="142"/>
                 <Button Content="Готово" HorizontalAlignment="Left" Margin="24,304,0,0" VerticalAlignment="Top" Background="#FFF96060" Foreground="White" Width="227" Height="39" FontFamily="Arial" FontSize="18"/>
                 <Button Content="Удалить" HorizontalAlignment="Left" Margin="23,350,0,0" VerticalAlignment="Top" Background="#FFF96060" Foreground="White" Width="227" Height="39" FontFamily="Arial" FontSize="18"/>
+                <Label Content="01 Января 2022" HorizontalAlignment="Center" Margin="0,98,0,0" VerticalAlignment="Top" FontFamily="Arial" FontSize="16" Width="252"/>
             </Grid>
 
         </Border>
-        <Button Content="+" HorizontalAlignment="Left" Margin="25,508,0,0" VerticalAlignment="Top" Width="56" Height="56" Foreground="White" Background="#FFF96060" FontFamily="Arial" FontSize="24"/>
+        <Button Style="{DynamicResource kryg}" Content="+" HorizontalAlignment="Left" Margin="25,508,0,0" VerticalAlignment="Top" Width="56" Height="56" Foreground="White" Background="#FFF96060" FontFamily="Arial" FontSize="24"/>
 
     </Grid>
 </Window>
