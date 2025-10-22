@@ -12,8 +12,9 @@ namespace Desktop
     public class UserRepository
     {
         private static List<UserModel> users = new List<UserModel>();
-        public static bool RegisterUser(string login, string email, string password)
+        public static bool RegisterUser(string login, string email, string password, byte[] image)
         {
+            image = image ?? new byte[0];
             if ( users.Any(u => u.Login == login))
             {
                 MessageBox.Show($"Пользователь с именем '{login}' уже существует!");
@@ -24,7 +25,7 @@ namespace Desktop
                 MessageBox.Show($"Пользователь с почтой '{email}' уже существует!");
                 return false;
             }
-            var newuser = new UserModel(login, email, password);
+            var newuser = new UserModel(login, email, password, image);
             users.Add(newuser);
             MessageBox.Show("Пользователь добавлен");
             return true;
@@ -40,8 +41,13 @@ namespace Desktop
             else
             {
                 MessageBox.Show("Пользователь авторизован"); 
-                return false;
+                return true;
             }
+        }
+        // Метод для поиска пользователя по email
+        public static UserModel GetUserByEmail(string email)
+        {
+            return users.FirstOrDefault(u => u.Email == email);
         }
     }
 }

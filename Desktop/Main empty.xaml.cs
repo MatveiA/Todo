@@ -1,6 +1,8 @@
-﻿using Microsoft.Win32;
+﻿using Entities;
+using Microsoft.Win32;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -12,7 +14,6 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
-
 namespace Desktop
 {
     /// <summary>
@@ -20,9 +21,36 @@ namespace Desktop
     /// </summary>
     public partial class Main_empty : Window
     {
-        public Main_empty()
+        private UserModel currentUser;
+        public Main_empty(UserModel user = null)
         {
             InitializeComponent();
+            currentUser = user;
+
+            // Загружаем текущее фото пользователя если есть
+            if (currentUser?.Image != null && currentUser.Image.Length > 0)
+            {
+                try
+                {
+                    if (currentUser?.Image != null && currentUser.Image.Length > 0)
+                    {
+                        using (var stream = new MemoryStream(currentUser.Image))
+                        {
+                            var bitmapImage = new BitmapImage();
+                            bitmapImage.BeginInit();
+                            bitmapImage.CacheOption = BitmapCacheOption.OnLoad;
+                            bitmapImage.StreamSource = stream;
+                            bitmapImage.EndInit();
+                            Foto.Source = bitmapImage;
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"Ошибка при загрузке фото пользователя: {ex.Message}", "Ошибка",
+                                  MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
         }
 
         private void Foto_MouseDown(object sender, MouseButtonEventArgs e)
@@ -38,8 +66,7 @@ namespace Desktop
             var result = MessageBox.Show(
                 "Да - изменить фото, Нет - выйти из системы",
                 "Настройки фото",
-                MessageBoxButton.YesNoCancel,
-                MessageBoxImage.Question);
+                MessageBoxButton.YesNoCancel);
 
             switch (result)
             {
@@ -70,8 +97,21 @@ namespace Desktop
             {
                 try
                 {
+                    // Загружаем новое изображение и конвертируем в byte[]
+                    byte[] imageBytes = File.ReadAllBytes(openFileDialog.FileName);
                     // Загружаем новое изображение
                     Foto.Source = new BitmapImage(new Uri(openFileDialog.FileName));
+                    if (currentUser != null)
+                    {
+                        currentUser.Image = imageBytes;
+                        MessageBox.Show("Фото успешно обновлено!", "Успех",
+                                      MessageBoxButton.OK, MessageBoxImage.Information);
+                    }
+                    else
+                    {
+                        MessageBox.Show("Фото загружено, но пользователь не авторизован", "Внимание",
+                                      MessageBoxButton.OK, MessageBoxImage.Warning);
+                    }
                 }
                 catch (Exception ex)
                 {
@@ -79,6 +119,13 @@ namespace Desktop
                                   MessageBoxButton.OK, MessageBoxImage.Error);
                 }
             }
+        }
+
+        private void AddTask_Click(object sender, RoutedEventArgs e)
+        {
+            MainWindow main = new MainWindow();
+            main.Show();
+            this.Close();
         }
     }
 }

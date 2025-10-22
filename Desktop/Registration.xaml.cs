@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Entities;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -59,20 +60,26 @@ namespace Desktop
                 povpassword.Text = errormaes;
             }
         }
+        private byte[] selectedImage = new byte[0];
         private void registration_Click(object sender, RoutedEventArgs e)
         {
-            Main_empty main = new Main_empty();
             if (name.Text == "Имя должно быть не менее 3 символов" || email.Text == "Неверный формат email" || povpassword.Text == "Пароли не совпадают" || password.Text == "Пароль должен быть не менее 6 символов")
             {
                 MessageBox.Show("Неверный формат имя, пароля или email");
             }
             else
             {
-                bool isregistr = UserRepository.RegisterUser(name.Text, email.Text, password.Text);
+                bool isregistr = UserRepository.RegisterUser(name.Text, email.Text, password.Text, selectedImage);
                 if (isregistr)
                 {
+                    UserModel newUser = UserRepository.GetUserByEmail(email.Text);
+                    Main_empty main = new Main_empty(newUser);
                     main.Show();
                     this.Hide();
+                }
+                else
+                {
+                    MessageBox.Show("Ошибко");
                 }
             }
         }

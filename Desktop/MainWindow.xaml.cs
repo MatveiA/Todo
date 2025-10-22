@@ -1,4 +1,5 @@
-﻿using System.Text;
+﻿using Entities;
+using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -41,7 +42,6 @@ namespace Desktop
 
         private void entrance_Click(object sender, RoutedEventArgs e)
         {
-            Main_empty main = new Main_empty();
             if (email.Text == "Неверный формат email" || password.Text == "Пароль должен быть не менее 6 символов")
             {
                 MessageBox.Show("Неверный формат пароля или email");
@@ -51,8 +51,14 @@ namespace Desktop
                 bool isAuth = UserRepository.AuthoruzUser(email.Text, password.Text);
                 if (isAuth)
                 {
+                    UserModel newUser = UserRepository.GetUserByEmail(email.Text);
+                    Main_empty main = new Main_empty(newUser);
                     main.Show();
                     this.Hide();
+                }
+                else
+                {
+                    MessageBox.Show("Ошибко");
                 }
             }
         }
