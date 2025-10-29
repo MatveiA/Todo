@@ -1,0 +1,33 @@
+﻿<Window
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Desktop"
+        xmlns:System="clr-namespace:System;assembly=System.Runtime" x:Class="Desktop.AddTask"
+        mc:Ignorable="d"
+        xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit"
+        Title="AddTask" Height="535" Width="764">
+    <Grid Height="534">
+        <Label Content="Название" HorizontalAlignment="Left" Margin="43,40,0,0" VerticalAlignment="Top" FontFamily="Arial" FontSize="18"/>
+        <TextBox x:Name="Name" HorizontalAlignment="Left" Margin="29,71,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="342" FontFamily="Arial" FontSize="16" Height="61"/>
+        <Label Content="Категория" HorizontalAlignment="Left" Margin="43,158,0,0" VerticalAlignment="Top" FontFamily="Arial" FontSize="18"/>
+        <Label Content="Описание" HorizontalAlignment="Left" Margin="43,255,0,0" VerticalAlignment="Top" FontFamily="Arial" FontSize="18" Height="36"/>
+        <TextBox x:Name="Description" HorizontalAlignment="Left" Margin="29,292,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="342" FontFamily="Arial" FontSize="16" Height="204"/>
+        <ComboBox x:Name="Category" HorizontalAlignment="Left" Margin="29,194,0,0" VerticalAlignment="Top" Width="342" Height="36" FontFamily="Arial" FontSize="16">
+            <System:String>Дом</System:String>
+            <System:String>Работа</System:String>
+            <System:String>Учеба</System:String>
+            <System:String>Отдых</System:String>
+        </ComboBox>
+        <DatePicker x:Name="Date" Margin="416,71,0,0" Width="313" Height="72" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+        <xctk:TimePicker x:Name="TimeOnlyPicker"
+                        Value="{Binding TimeOnly}"
+                        Format="LongTime"
+                        ShowButtonSpinner="True" Margin="462,208,81,208" FontSize="16"/>
+        <Label Content="Введите время" HorizontalAlignment="Left" Margin="509,171,0,0" VerticalAlignment="Top" RenderTransformOrigin="1.177,-0.43" Width="126" FontSize="16"/>
+        <Button x:Name="Create" Content="Создать" HorizontalAlignment="Left" Margin="416,360,0,0" VerticalAlignment="Top" Width="299" Height="34" BorderBrush="#FF17D71B" Background="#FF339A0E" Foreground="#FFF9F9F9" FontSize="16" Click="Create_Click"/>
+        <Button x:Name="Cancel" Content="Отмена" HorizontalAlignment="Left" Margin="416,444,0,0" VerticalAlignment="Top" Width="299" Height="34" Foreground="#FFF9F4F4" Background="#FFCF3939" BorderBrush="#FFD73939"/>
+
+    </Grid>
+</Window>

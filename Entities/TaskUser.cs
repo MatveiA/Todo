@@ -6,14 +6,14 @@ using System.Threading.Tasks;
 
 namespace Entities
 {
-    public class Task
+    public class TaskUser
     {
         public string Name {get; set;}
         public string Category { get; set;}
         public string Description {get; set;}
-        public DateTime Date {get; set;}
-        public DateTime Time {get; set;}
-        public Task(string name, string category, string description, DateTime date, DateTime time)
+        public DateOnly Date {get; set;}
+        public TimeOnly Time {get; set;}
+        public TaskUser(string name, string category, string description, DateOnly date, TimeOnly time)
         {
             Name = name;
             Category = category;

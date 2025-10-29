@@ -123,8 +123,8 @@ namespace Desktop
 
         private void AddTask_Click(object sender, RoutedEventArgs e)
         {
-            MainWindow main = new MainWindow();
-            main.Show();
+            AddTask at = new AddTask();
+            at.Show();
             this.Close();
         }
     }

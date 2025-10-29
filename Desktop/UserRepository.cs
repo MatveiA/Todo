@@ -12,6 +12,7 @@ namespace Desktop
     public class UserRepository
     {
         private static List<UserModel> users = new List<UserModel>();
+        private static List<TaskUser> tasks = new List<TaskUser>();
         public static bool RegisterUser(string login, string email, string password, byte[] image)
         {
             image = image ?? new byte[0];
@@ -43,6 +44,11 @@ namespace Desktop
                 MessageBox.Show("Пользователь авторизован"); 
                 return true;
             }
+        }
+        public static bool CreateTaskUser(string name, string category, string description,DateOnly date, TimeOnly time)
+        {
+            var newtask = new TaskUser(name, category, description, date, time);
+            return true ;
         }
         // Метод для поиска пользователя по email
         public static UserModel GetUserByEmail(string email)

@@ -1,0 +1,50 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Documents;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Shapes;
+using Entities;
+
+namespace Desktop
+{
+    /// <summary>
+    /// Логика взаимодействия для AddTask.xaml
+    /// </summary>
+    public partial class AddTask : Window
+    {
+        public AddTask()
+        {
+            InitializeComponent();
+        }
+    private void Create_Click(object sender, RoutedEventArgs e)
+        {
+            DateTime selectdate = Date.SelectedDate.Value;
+            DateOnly dateOnly = DateOnly.FromDateTime(selectdate);
+            DateTime? selecttime = TimeOnlyPicker.Value;
+            if (selecttime.HasValue)
+            {
+                TimeOnly timeOnly = TimeOnly.FromDateTime(selecttime.Value);
+
+                bool newtaskuser = UserRepository.CreateTaskUser(Name.Text, Category.Text, Description.Text, dateOnly, timeOnly);
+                if (newtaskuser)
+                {
+                    Main main = new Main();
+                    main.Show();
+                    this.Hide();
+                }
+                else
+                {
+                    MessageBox.Show("Ошибко");
+                }
+            }
+        }
+    }
+}
