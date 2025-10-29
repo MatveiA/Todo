@@ -22,7 +22,7 @@ namespace Desktop
     public partial class Main_empty : Window
     {
         private UserModel currentUser;
-        public Main_empty(UserModel user = null)
+        public Main_empty(UserModel user)
         {
             InitializeComponent();
             currentUser = user;
@@ -123,7 +123,7 @@ namespace Desktop
 
         private void AddTask_Click(object sender, RoutedEventArgs e)
         {
-            AddTask at = new AddTask();
+            AddTask at = new AddTask(currentUser);
             at.Show();
             this.Close();
         }

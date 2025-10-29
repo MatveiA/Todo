@@ -1,5 +1,7 @@
-﻿using System;
+﻿using Entities;
+using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -19,9 +21,36 @@ namespace Desktop
     /// </summary>
     public partial class Main : Window
     {
-        public Main()
+        private UserModel currentUser;
+        public Main(UserModel user = null)
         {
             InitializeComponent();
+            currentUser = user;
+
+            // Загружаем текущее фото пользователя если есть
+            if (currentUser?.Image != null && currentUser.Image.Length > 0)
+            {
+                try
+                {
+                    if (currentUser?.Image != null && currentUser.Image.Length > 0)
+                    {
+                        using (var stream = new MemoryStream(currentUser.Image))
+                        {
+                            var bitmapImage = new BitmapImage();
+                            bitmapImage.BeginInit();
+                            bitmapImage.CacheOption = BitmapCacheOption.OnLoad;
+                            bitmapImage.StreamSource = stream;
+                            bitmapImage.EndInit();
+                            Foto.Source = bitmapImage;
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"Ошибка при загрузке фото пользователя: {ex.Message}", "Ошибка",
+                                  MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
         }
     }
 }

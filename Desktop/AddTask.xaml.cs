@@ -1,5 +1,7 @@
-﻿using System;
+﻿using Entities;
+using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -11,7 +13,6 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
-using Entities;
 
 namespace Desktop
 {
@@ -20,9 +21,11 @@ namespace Desktop
     /// </summary>
     public partial class AddTask : Window
     {
-        public AddTask()
+        private UserModel currentUser;
+        public AddTask(UserModel user)
         {
             InitializeComponent();
+            currentUser = user;
         }
     private void Create_Click(object sender, RoutedEventArgs e)
         {
@@ -36,7 +39,7 @@ namespace Desktop
                 bool newtaskuser = UserRepository.CreateTaskUser(Name.Text, Category.Text, Description.Text, dateOnly, timeOnly);
                 if (newtaskuser)
                 {
-                    Main main = new Main();
+                    Main main = new Main(currentUser);
                     main.Show();
                     this.Hide();
                 }

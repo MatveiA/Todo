@@ -46,7 +46,7 @@
         </Style>
     </Window.Resources>
     <Grid Height="600">
-        <Image HorizontalAlignment="Left" Height="75" Margin="10,10,0,0" VerticalAlignment="Top" Width="75" Source="/Фото профиля.png"/>
+        <Image x:Name="Foto" HorizontalAlignment="Left" Height="75" Margin="10,10,0,0" VerticalAlignment="Top" Width="75" Source="/Фото профиля.png"/>
         <Label x:Name="name" Content="Label" HorizontalAlignment="Left" Margin="10,99,0,0" VerticalAlignment="Top" FontSize="16" Width="72" Height="30" FontFamily="Arial"/>
         <Label x:Name="task" Content="Задачи" HorizontalAlignment="Left" Margin="19,172,0,0" VerticalAlignment="Top" FontSize="16" FontFamily="Arial"/>
         <Label x:Name="history" Content="История" HorizontalAlignment="Left" Margin="19,228,0,0" VerticalAlignment="Top" FontFamily="Arial" FontSize="16"/>
