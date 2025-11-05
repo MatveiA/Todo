@@ -24,6 +24,7 @@ namespace Desktop
     {
         private UserModel currentUser;
         private ObservableCollection<TaskUser> tasksCollection;
+
         public Main(UserModel user = null)
         {
             InitializeComponent();
@@ -64,6 +65,19 @@ namespace Desktop
             AddTask at = new AddTask(currentUser);
             at.Show();
             this.Close();
+        }
+
+        private void TasksListBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            var selectedTask = TasksListBox.SelectedItem as TaskUser;
+            if (selectedTask != null)
+            {
+                // Напрямую обновляем элементы правой панели
+                heading.Content = selectedTask.Name;
+                text.Content = selectedTask.Description;
+                TimeLabel.Content = selectedTask.Time;
+                DateLabel.Content = selectedTask.Date; 
+            }
         }
     }
 }
