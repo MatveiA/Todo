@@ -31,12 +31,17 @@ namespace Desktop
         {
             DateTime selectdate = Date.SelectedDate.Value;
             DateOnly dateOnly = DateOnly.FromDateTime(selectdate);
+            if (!TimeOnlyPicker.Value.HasValue)
+            {
+                MessageBox.Show("Выберите время!");
+                return;
+            }
             DateTime? selecttime = TimeOnlyPicker.Value;
             if (selecttime.HasValue)
             {
                 TimeOnly timeOnly = TimeOnly.FromDateTime(selecttime.Value);
 
-                bool newtaskuser = UserRepository.CreateTaskUser(Name.Text, Category.Text, Description.Text, dateOnly, timeOnly);
+                bool newtaskuser = UserRepository.CreateTaskUser(currentUser, Name.Text, Category.Text, Description.Text, dateOnly, timeOnly);
                 if (newtaskuser)
                 {
                     Main main = new Main(currentUser);

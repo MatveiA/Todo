@@ -1,6 +1,7 @@
 ﻿using Entities;
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -22,11 +23,13 @@ namespace Desktop
     public partial class Main : Window
     {
         private UserModel currentUser;
+        private ObservableCollection<TaskUser> tasksCollection;
         public Main(UserModel user = null)
         {
             InitializeComponent();
             currentUser = user;
-
+            var task = currentUser.Tasks;
+            Name.Content = currentUser.Login;
             // Загружаем текущее фото пользователя если есть
             if (currentUser?.Image != null && currentUser.Image.Length > 0)
             {
@@ -51,6 +54,16 @@ namespace Desktop
                                   MessageBoxButton.OK, MessageBoxImage.Error);
                 }
             }
+            // Преобразуем List в ObservableCollection для автоматического обновления
+            tasksCollection = new ObservableCollection<TaskUser>(currentUser?.Tasks ?? new List<TaskUser>());
+            TasksListBox.ItemsSource = tasksCollection;
+        }
+
+        private void AddTask_Click(object sender, RoutedEventArgs e)
+        {
+            AddTask at = new AddTask(currentUser);
+            at.Show();
+            this.Close();
         }
     }
 }

@@ -45,15 +45,34 @@ namespace Desktop
                 return true;
             }
         }
-        public static bool CreateTaskUser(string name, string category, string description,DateOnly date, TimeOnly time)
+        public static bool CreateTaskUser(UserModel user, string name, string category, string description,DateOnly date, TimeOnly time)
         {
-            var newtask = new TaskUser(name, category, description, date, time);
-            return true ;
+            try
+            {
+                var newtask = new TaskUser(name, category, description, date, time);
+                user.Tasks.Add(newtask); // Добавляем задачу в список пользователя
+
+                // Для проверки - выводим количество задач
+                Console.WriteLine($"Количество задач у пользователя {user.Login}: {user.Tasks.Count}");
+                MessageBox.Show($"Задача добавлена! Всего задач у {user.Login}: {user.Tasks.Count}");
+
+                return true;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Ошибка при создании задачи: {ex.Message}");
+                MessageBox.Show($"Ошибка при создании задачи: {ex.Message}");
+                return false;
+            }
         }
         // Метод для поиска пользователя по email
         public static UserModel GetUserByEmail(string email)
         {
             return users.FirstOrDefault(u => u.Email == email);
+        }
+        public static UserModel GetUserByLogin(string login)
+        {
+            return users.FirstOrDefault(u => u.Login == login);
         }
     }
 }
