@@ -24,6 +24,7 @@ namespace Desktop
     {
         private UserModel currentUser;
         private ObservableCollection<TaskUser> tasksCollection;
+        private TaskUser selectedTask;
 
         public Main(UserModel user = null)
         {
@@ -69,14 +70,80 @@ namespace Desktop
 
         private void TasksListBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            var selectedTask = TasksListBox.SelectedItem as TaskUser;
+            selectedTask = TasksListBox.SelectedItem as TaskUser;
             if (selectedTask != null)
             {
                 // Напрямую обновляем элементы правой панели
                 heading.Content = selectedTask.Name;
-                text.Content = selectedTask.Description;
-                TimeLabel.Content = selectedTask.Time;
-                DateLabel.Content = selectedTask.Date; 
+                text.Text = selectedTask.Description;
+                TimeLabel.Content = selectedTask.Time.ToString("HH:mm");
+                var russianCulture = new System.Globalization.CultureInfo("ru-RU");
+                DateLabel.Content = selectedTask.Date.ToString("dd MMMM yyyy", russianCulture);
+            }
+        }
+
+        private void True_Click(object sender, RoutedEventArgs e)
+        {
+            if (selectedTask != null)
+            {
+                // Помечаем задачу как выполненную
+                selectedTask.IsCompleted = true;
+                // Обновляем ListBox
+                TasksListBox.Items.Refresh();
+
+                // Можно также обновить данные в currentUser
+                if (currentUser?.Tasks != null)
+                {
+                    var taskInUser = currentUser.Tasks.FirstOrDefault(t => t == selectedTask);
+                    if (taskInUser != null)
+                    {
+                        taskInUser.IsCompleted = true;
+                    }
+                }
+
+                MessageBox.Show("Задача выполнена!", "Успех",
+                              MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+            else
+            {
+                MessageBox.Show("Выберите задачу для отметки как выполненной", "Внимание",
+                              MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
+        }
+
+        private void Delete_Click(object sender, RoutedEventArgs e)
+        {
+            if (selectedTask != null)
+            {
+                var result = MessageBox.Show("Вы уверены, что хотите удалить эту задачу?", "Подтверждение удаления",
+                                           MessageBoxButton.YesNo, MessageBoxImage.Question);
+
+                if (result == MessageBoxResult.Yes)
+                {
+                    // Удаляем задачу из коллекции
+                    tasksCollection.Remove(selectedTask);
+
+                    // Удаляем задачу из пользователя
+                    if (currentUser?.Tasks != null)
+                    {
+                        currentUser.Tasks.Remove(selectedTask);
+                    }
+
+                    // Очищаем правую панель
+                    heading.Content = "Заголовок";
+                    text.Text = "";
+                    TimeLabel.Content = "";
+                    DateLabel.Content = "";
+                    selectedTask = null;
+
+                    MessageBox.Show("Задача удалена!", "Успех",
+                                  MessageBoxButton.OK, MessageBoxImage.Information);
+                }
+            }
+            else
+            {
+                MessageBox.Show("Выберите задачу для удаления", "Внимание",
+                              MessageBoxButton.OK, MessageBoxImage.Warning);
             }
         }
     }

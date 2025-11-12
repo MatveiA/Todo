@@ -18,6 +18,7 @@ namespace Entities
         public string DisplayDate => Date.ToString("dd.MM.yyyy");
         public string DisplayTime => Time.ToString("HH:mm");
         public string DisplayDateTime => $"{DisplayDate} {DisplayTime}";
+
         public TaskUser(string name, string category, string description, DateOnly date, TimeOnly time)
         {
             Name = name;
