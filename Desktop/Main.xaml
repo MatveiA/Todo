@@ -48,12 +48,12 @@
     <Grid Height="600">
         <Image x:Name="Foto" HorizontalAlignment="Left" Height="75" Margin="10,10,0,0" VerticalAlignment="Top" Width="75" Source="/Фото профиля.png"/>
         <Label x:Name="Name" Content="Label" HorizontalAlignment="Left" Margin="10,99,0,0" VerticalAlignment="Top" FontSize="16" Width="72" Height="30" FontFamily="Arial"/>
-        <Label x:Name="Task" Content="Задачи" HorizontalAlignment="Left" Margin="19,172,0,0" VerticalAlignment="Top" FontSize="16" FontFamily="Arial"/>
-        <Label x:Name="History" Content="История" HorizontalAlignment="Left" Margin="19,228,0,0" VerticalAlignment="Top" FontFamily="Arial" FontSize="16"/>
-        <Label x:Name="Home" Content="Дом" HorizontalAlignment="Left" Margin="135,70,0,0" VerticalAlignment="Top" FontFamily="Arial" FontSize="16" Foreground="#FF4BEF12"/>
-        <Label x:Name="Job" Content="Работа" HorizontalAlignment="Left" Margin="198,70,0,0" VerticalAlignment="Top" FontFamily="Arial" FontSize="16" Foreground="#FFEF6212"/>
-        <Label x:Name="Study" Content="Учеба" HorizontalAlignment="Left" Margin="283,70,0,0" VerticalAlignment="Top" FontFamily="Arial" FontSize="16" Foreground="#FF125DEF"/>
-        <Label x:Name="Rest" Content="Отдых" HorizontalAlignment="Left" Margin="361,70,0,0" VerticalAlignment="Top" Foreground="#FFAF0AFC" FontFamily="Arial" FontSize="16"/>
+        <Label x:Name="Task" Content="Задачи" HorizontalAlignment="Left" Margin="19,172,0,0" VerticalAlignment="Top" FontSize="16" FontFamily="Arial" MouseDown="Task_MouseDown"/>
+        <Label x:Name="History" Content="История" HorizontalAlignment="Left" Margin="19,228,0,0" VerticalAlignment="Top" FontFamily="Arial" FontSize="16" MouseDown="History_MouseDown"/>
+        <Label x:Name="Home" Content="Дом" HorizontalAlignment="Left" Margin="135,70,0,0" VerticalAlignment="Top" FontFamily="Arial" FontSize="16" Foreground="#FF4BEF12" MouseDown="Home_MouseDown"/>
+        <Label x:Name="Job" Content="Работа" HorizontalAlignment="Left" Margin="198,70,0,0" VerticalAlignment="Top" FontFamily="Arial" FontSize="16" Foreground="#FFEF6212" MouseDown="Job_MouseDown"/>
+        <Label x:Name="Study" Content="Учеба" HorizontalAlignment="Left" Margin="283,70,0,0" VerticalAlignment="Top" FontFamily="Arial" FontSize="16" Foreground="#FF125DEF" MouseDown="Study_MouseDown"/>
+        <Label x:Name="Rest" Content="Отдых" HorizontalAlignment="Left" Margin="361,70,0,0" VerticalAlignment="Top" Foreground="#FFAF0AFC" FontFamily="Arial" FontSize="16" MouseDown="Rest_MouseDown"/>
         <ListBox x:Name="TasksListBox" Margin="115,111,0,0" Width="343" Height="456" VerticalAlignment="Top" HorizontalAlignment="Left"
                  ScrollViewer.VerticalScrollBarVisibility="Auto" SelectionChanged="TasksListBox_SelectionChanged">
             <ListBox.ItemTemplate>

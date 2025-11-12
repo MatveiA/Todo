@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -25,7 +26,9 @@ namespace Desktop
         private UserModel currentUser;
         private ObservableCollection<TaskUser> tasksCollection;
         private TaskUser selectedTask;
-
+        private ICollectionView tasksView;
+        private string currentView = "Задачи";
+        private string currentFilter = "Все";
         public Main(UserModel user = null)
         {
             InitializeComponent();
@@ -58,9 +61,96 @@ namespace Desktop
             }
             // Преобразуем List в ObservableCollection для автоматического обновления
             tasksCollection = new ObservableCollection<TaskUser>(currentUser?.Tasks ?? new List<TaskUser>());
-            TasksListBox.ItemsSource = tasksCollection;
+            tasksView = CollectionViewSource.GetDefaultView(tasksCollection);
+            TasksListBox.ItemsSource = tasksView;
+            UpdateViewFilter();
         }
+        // Метод для обновления фильтра в зависимости от текущего вида
+        private void UpdateViewFilter()
+        {
+            tasksView.Filter = item =>
+            {
+                var task = item as TaskUser;
+                if (task == null) return false;
 
+                // Фильтр по статусу задачи
+                bool statusFilter = currentView == "Задачи" ? !task.IsCompleted : task.IsCompleted;
+
+                // Если есть активный фильтр по категории, применяем его
+                if (!string.IsNullOrEmpty(currentFilter) && currentFilter != "Все")
+                {
+                    return statusFilter && task.Category == currentFilter;
+                }
+
+                return statusFilter;
+            };
+
+            // Сбрасываем выделение
+            TasksListBox.SelectedItem = null;
+            heading.Content = "Заголовок";
+            text.Text = "";
+            TimeLabel.Content = "";
+            DateLabel.Content = "";
+            selectedTask = null;
+
+            // Обновляем визуальное состояние
+            // Сбрасываем стили
+            Task.FontWeight = FontWeights.Normal;
+            History.FontWeight = FontWeights.Normal;
+            Task.Foreground = Brushes.Black;
+            History.Foreground = Brushes.Black;
+
+            // Устанавливаем стили для активного вида
+            if (currentView == "Задачи")
+            {
+                Task.FontWeight = FontWeights.Bold;
+                Task.Foreground = Brushes.Blue;
+            }
+            else
+            {
+                History.FontWeight = FontWeights.Bold;
+                History.Foreground = Brushes.Blue;
+            }
+        }
+        // Метод для фильтрации задач по категории
+        private void FilterTasksByCategory(string category)
+        {
+            currentFilter = category;
+            UpdateViewFilter();
+
+            // Обновляем визуальное выделение активного фильтра
+            UpdateFilterVisualState(category);
+        }
+        // Метод для обновления визуального состояния фильтров
+        private void UpdateFilterVisualState(string activeCategory)
+        {
+            // Сбрасываем все стили
+            Home.FontWeight = FontWeights.Normal;
+            Job.FontWeight = FontWeights.Normal;
+            Study.FontWeight = FontWeights.Normal;
+            Rest.FontWeight = FontWeights.Normal;
+
+            // Устанавливаем жирный шрифт для активной категории
+            switch (activeCategory)
+            {
+                case "Дом":
+                    Home.FontWeight = FontWeights.Bold;
+                    break;
+                case "Работа":
+                    Job.FontWeight = FontWeights.Bold;
+                    break;
+                case "Учеба":
+                    Study.FontWeight = FontWeights.Bold;
+                    break;
+                case "Отдых":
+                    Rest.FontWeight = FontWeights.Bold;
+                    break;
+                case "Все":
+                default:
+                    // Все обычные, если выбраны все задачи или сброс фильтра
+                    break;
+            }
+        }
         private void AddTask_Click(object sender, RoutedEventArgs e)
         {
             AddTask at = new AddTask(currentUser);
@@ -79,6 +169,8 @@ namespace Desktop
                 TimeLabel.Content = selectedTask.Time.ToString("HH:mm");
                 var russianCulture = new System.Globalization.CultureInfo("ru-RU");
                 DateLabel.Content = selectedTask.Date.ToString("dd MMMM yyyy", russianCulture);
+                // Обновляем видимость кнопок в зависимости от статуса задачи
+                UpdateButtonsVisibility();
             }
         }
 
@@ -86,12 +178,9 @@ namespace Desktop
         {
             if (selectedTask != null)
             {
-                // Помечаем задачу как выполненную
                 selectedTask.IsCompleted = true;
-                // Обновляем ListBox
-                TasksListBox.Items.Refresh();
 
-                // Можно также обновить данные в currentUser
+                // Обновляем коллекцию пользователя
                 if (currentUser?.Tasks != null)
                 {
                     var taskInUser = currentUser.Tasks.FirstOrDefault(t => t == selectedTask);
@@ -100,6 +189,18 @@ namespace Desktop
                         taskInUser.IsCompleted = true;
                     }
                 }
+
+                // Если мы в режиме "Задачи", задача должна исчезнуть из списка
+                // Если в режиме "История" - обновиться
+                UpdateViewFilter();
+
+                // Очищаем выделение, так как задача могла исчезнуть из списка
+                TasksListBox.SelectedItem = null;
+                heading.Content = "Заголовок";
+                text.Text = "";
+                TimeLabel.Content = "";
+                DateLabel.Content = "";
+                selectedTask = null;
 
                 MessageBox.Show("Задача выполнена!", "Успех",
                               MessageBoxButton.OK, MessageBoxImage.Information);
@@ -145,6 +246,55 @@ namespace Desktop
                 MessageBox.Show("Выберите задачу для удаления", "Внимание",
                               MessageBoxButton.OK, MessageBoxImage.Warning);
             }
+        }
+        private void UpdateButtonsVisibility()
+        {
+            if (selectedTask != null)
+            {
+                // В режиме "Задачи" показываем кнопку "Готово", в режиме "История" - скрываем
+                if (selectedTask.IsCompleted || currentView == "История")
+                {
+                    True.Visibility = Visibility.Collapsed;
+                    Delete.Visibility = Visibility.Collapsed;
+                }
+                else
+                {
+                    True.Visibility = Visibility.Visible;
+                    Delete.Visibility = Visibility.Visible;
+                }
+            }
+        }
+
+        private void Home_MouseDown(object sender, MouseButtonEventArgs e)
+        {
+            FilterTasksByCategory("Дом");
+        }
+
+        private void Job_MouseDown(object sender, MouseButtonEventArgs e)
+        {
+            FilterTasksByCategory("Работа");
+        }
+
+        private void Study_MouseDown(object sender, MouseButtonEventArgs e)
+        {
+            FilterTasksByCategory("Учеба");
+        }
+
+        private void Rest_MouseDown(object sender, MouseButtonEventArgs e)
+        {
+            FilterTasksByCategory("Отдых");
+        }
+
+        private void Task_MouseDown(object sender, MouseButtonEventArgs e)
+        {
+            currentView = "Задачи";
+            UpdateViewFilter();
+        }
+
+        private void History_MouseDown(object sender, MouseButtonEventArgs e)
+        {
+            currentView = "История";
+            UpdateViewFilter();
         }
     }
 }
